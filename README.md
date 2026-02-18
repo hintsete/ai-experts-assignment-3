@@ -26,14 +26,37 @@ Create a `requirements.txt` with pinned versions, using this format:
 
 - `package==x.y.z`
 
-### 3) README updates (required)
+### 3) Run Tests Locally
+
+# 1. Create a virtual environment (venv)
+python3 -m venv venv
+
+# 2. Activate the virtual environment
+source venv/bin/activate       # Linux / macOS
+# venv\Scripts\activate        # Windows (PowerShell)
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Run tests
+pytest -v
+
+### 4) Build & Run Tests with Docker
+
+# 1. Build the Docker image
+docker build -t ai-assignment .
+
+# 2. Run tests inside the Docker container
+docker run --rm ai-assignment
+
+### 5) README updates (required)
 
 Update this README to include:
 
 - how to run the tests locally,
 - how to build and run tests with Docker.
 
-### 4) Find + fix a bug (required)
+### 6) Find + fix a bug (required)
 
 There is a bug somewhere in this repository.
 
@@ -51,7 +74,7 @@ Your tasks:
 - Do not introduce extra tooling unless required.
 - You may add tests and the smallest code change needed to fix the bug.
 
-### 5) EXPLANATION.md (required)
+### 7) EXPLANATION.md (required)
 
 Create `EXPLANATION.md` (max 250 words) containing:
 
