@@ -27,13 +27,12 @@ class Client:
             headers = {}
 
         if api:
-            if not self.oauth2_token or (
+            if not self.oauth2_token or isinstance(self.oauth2_token, dict) or (
                 isinstance(self.oauth2_token, OAuth2Token) and self.oauth2_token.expired
             ):
                 self.refresh_oauth2()
 
-            if isinstance(self.oauth2_token, OAuth2Token):
-                headers["Authorization"] = self.oauth2_token.as_header()
+            headers["Authorization"] = self.oauth2_token.as_header()
 
         req = requests.Request(method=method, url=f"https://example.com{path}", headers=headers)
         prepared = self.session.prepare_request(req)
