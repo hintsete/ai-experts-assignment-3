@@ -28,25 +28,25 @@ Create a `requirements.txt` with pinned versions, using this format:
 
 ### 3) Run Tests Locally
 
-# 1. Create a virtual environment (venv)
+#### 1. Create a virtual environment (venv)
 python3 -m venv venv
 
-# 2. Activate the virtual environment
+#### 2. Activate the virtual environment
 source venv/bin/activate       # Linux / macOS
 # venv\Scripts\activate        # Windows (PowerShell)
 
-# 3. Install dependencies
+#### 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Run tests
+#### 4. Run tests
 pytest -v
 
 ### 4) Build & Run Tests with Docker
 
-# 1. Build the Docker image
+#### 1. Build the Docker image
 docker build -t ai-assignment .
 
-# 2. Run tests inside the Docker container
+#### 2. Run tests inside the Docker container
 docker run --rm ai-assignment
 
 ### 5) README updates (required)
